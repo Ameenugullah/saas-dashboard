@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import {
-  LineChart, Line, AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
-  XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
+  AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
+  XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
 } from 'recharts'
 import StatCard from '../components/ui/StatCard'
 import { statCards, revenueData, userGrowthData, trafficData, weeklyActivity } from '../data/mockData'
@@ -11,7 +11,7 @@ const CustomTooltip = ({ active, payload, label, prefix = '' }) => {
   if (!active || !payload?.length) return null
   return (
     <div className="glass-card rounded-xl px-3 py-2.5 text-xs shadow-xl">
-      <p className="font-semibold text-surface-700 dark:text-surface-200 mb-1">{label}</p>
+      <p className="mb-1 font-semibold text-surface-700 dark:text-surface-200">{label}</p>
       {payload.map((p, i) => (
         <p key={i} style={{ color: p.color }} className="flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: p.color }} />
@@ -28,44 +28,51 @@ export default function Dashboard() {
   const axisColor  = isDark ? '#475569' : '#94a3b8'
 
   const recentActivity = [
-    { user: 'Sophia Reeves',   action: 'Upgraded to Enterprise', time: '2 min ago',  type: 'upgrade' },
-    { user: 'Marcus Chen',     action: 'Invited 3 team members',  time: '15 min ago', type: 'invite' },
-    { user: 'Layla Hassan',    action: 'Subscription cancelled',  time: '1 hr ago',   type: 'cancel' },
-    { user: 'James Whitfield', action: 'New project created',     time: '2 hr ago',   type: 'create' },
-    { user: 'Priya Nair',      action: 'Payment method updated',  time: '3 hr ago',   type: 'payment' },
+    { user: 'Lukman Gullah',   action: 'Upgraded to Enterprise', time: '2 min ago',  type: 'upgrade' },
+    { user: 'Faruk Dodo',      action: 'Invited 3 team members',  time: '15 min ago', type: 'invite'  },
+    { user: "Buhari Rabi'u",   action: 'Subscription cancelled',  time: '1 hr ago',   type: 'cancel'  },
+    { user: "Nazeer Isma'il",  action: 'New project created',     time: '2 hr ago',   type: 'create'  },
+    { user: 'Ramlat Aminu',    action: 'Payment method updated',  time: '3 hr ago',   type: 'payment' },
   ]
 
   const typeColor = {
-    upgrade: 'bg-success-500', invite: 'bg-brand-500',
-    cancel: 'bg-danger-500',  create: 'bg-accent-500', payment: 'bg-warning-500'
+    upgrade: 'bg-success-500',
+    invite:  'bg-brand-500',
+    cancel:  'bg-danger-500',
+    create:  'bg-accent-500',
+    payment: 'bg-warning-500',
   }
 
   return (
     <div className="space-y-6">
       {/* Stat Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-5">
         {statCards.map((card, i) => (
           <StatCard key={card.id} card={card} index={i} />
         ))}
       </div>
 
       {/* Revenue Chart + Activity */}
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         {/* Revenue Area */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="xl:col-span-2 solid-card rounded-2xl p-5"
+          className="p-5 xl:col-span-2 solid-card rounded-2xl"
         >
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h3 className="font-display font-semibold text-surface-900 dark:text-white">Revenue Trends</h3>
+              <h3 className="font-semibold font-display text-surface-900 dark:text-white">Revenue Trends</h3>
               <p className="text-xs text-surface-500 mt-0.5">This year vs last year</p>
             </div>
             <div className="flex items-center gap-3 text-xs">
-              <span className="flex items-center gap-1.5 text-surface-500"><span className="w-3 h-0.5 bg-brand-500 inline-block rounded" />This Year</span>
-              <span className="flex items-center gap-1.5 text-surface-500"><span className="w-3 h-0.5 bg-surface-300 dark:bg-surface-600 inline-block rounded" />Last Year</span>
+              <span className="flex items-center gap-1.5 text-surface-500">
+                <span className="w-3 h-0.5 bg-brand-500 inline-block rounded" />This Year
+              </span>
+              <span className="flex items-center gap-1.5 text-surface-500">
+                <span className="w-3 h-0.5 bg-surface-300 dark:bg-surface-600 inline-block rounded" />Last Year
+              </span>
             </div>
           </div>
           <ResponsiveContainer width="100%" height={220}>
@@ -82,10 +89,10 @@ export default function Dashboard() {
               </defs>
               <CartesianGrid stroke={gridColor} strokeDasharray="3 3" />
               <XAxis dataKey="month" tick={{ fill: axisColor, fontSize: 11 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fill: axisColor, fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={v => `$${(v/1000).toFixed(0)}k`} />
+              <YAxis tick={{ fill: axisColor, fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={v => `$${(v / 1000).toFixed(0)}k`} />
               <Tooltip content={<CustomTooltip prefix="$" />} />
-              <Area type="monotone" dataKey="lastYear" name="Last Year" stroke={isDark ? '#475569' : '#cbd5e1'} strokeWidth={2} fill="url(#lastGrad)" dot={false} />
-              <Area type="monotone" dataKey="revenue"  name="Revenue"   stroke="#3b82f6" strokeWidth={2.5} fill="url(#revGrad)" dot={false} activeDot={{ r: 4, fill: '#3b82f6' }} />
+              <Area type="monotone" dataKey="lastYear" name="Last Year" stroke={isDark ? '#475569' : '#cbd5e1'} strokeWidth={2}   fill="url(#lastGrad)" dot={false} />
+              <Area type="monotone" dataKey="revenue"  name="Revenue"   stroke="#3b82f6"                        strokeWidth={2.5} fill="url(#revGrad)"  dot={false} activeDot={{ r: 4, fill: '#3b82f6' }} />
             </AreaChart>
           </ResponsiveContainer>
         </motion.div>
@@ -95,9 +102,9 @@ export default function Dashboard() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="solid-card rounded-2xl p-5"
+          className="p-5 solid-card rounded-2xl"
         >
-          <h3 className="font-display font-semibold text-surface-900 dark:text-white mb-4">Recent Activity</h3>
+          <h3 className="mb-4 font-semibold font-display text-surface-900 dark:text-white">Recent Activity</h3>
           <div className="space-y-3">
             {recentActivity.map((a, i) => (
               <motion.div
@@ -110,12 +117,12 @@ export default function Dashboard() {
                 <div className="relative mt-1">
                   <div className={`w-2 h-2 rounded-full flex-shrink-0 ${typeColor[a.type]}`} />
                   {i < recentActivity.length - 1 && (
-                    <div className="absolute left-1/2 top-2 w-px h-7 -translate-x-1/2 bg-surface-200 dark:bg-surface-700" />
+                    <div className="absolute w-px -translate-x-1/2 left-1/2 top-2 h-7 bg-surface-200 dark:bg-surface-700" />
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-surface-900 dark:text-surface-100 truncate">{a.user}</p>
-                  <p className="text-xs text-surface-500 dark:text-surface-400 truncate">{a.action}</p>
+                  <p className="text-sm font-medium truncate text-surface-900 dark:text-surface-100">{a.user}</p>
+                  <p className="text-xs truncate text-surface-500 dark:text-surface-400">{a.action}</p>
                   <p className="text-[11px] text-surface-400 dark:text-surface-500 mt-0.5">{a.time}</p>
                 </div>
               </motion.div>
@@ -125,16 +132,16 @@ export default function Dashboard() {
       </div>
 
       {/* User Growth + Traffic + Weekly */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {/* User Growth Bar */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.45 }}
-          className="solid-card rounded-2xl p-5"
+          className="p-5 solid-card rounded-2xl"
         >
           <div className="mb-4">
-            <h3 className="font-display font-semibold text-surface-900 dark:text-white">User Growth</h3>
+            <h3 className="font-semibold font-display text-surface-900 dark:text-white">User Growth</h3>
             <p className="text-xs text-surface-500 mt-0.5">New vs churned monthly</p>
           </div>
           <ResponsiveContainer width="100%" height={200}>
@@ -154,10 +161,10 @@ export default function Dashboard() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="solid-card rounded-2xl p-5"
+          className="p-5 solid-card rounded-2xl"
         >
           <div className="mb-4">
-            <h3 className="font-display font-semibold text-surface-900 dark:text-white">Traffic Sources</h3>
+            <h3 className="font-semibold font-display text-surface-900 dark:text-white">Traffic Sources</h3>
             <p className="text-xs text-surface-500 mt-0.5">Breakdown by channel</p>
           </div>
           <div className="flex items-center gap-4">
@@ -183,22 +190,22 @@ export default function Dashboard() {
           </div>
         </motion.div>
 
-        {/* Weekly sessions */}
+        {/* Weekly Sessions */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.55 }}
-          className="solid-card rounded-2xl p-5"
+          className="p-5 solid-card rounded-2xl"
         >
           <div className="mb-4">
-            <h3 className="font-display font-semibold text-surface-900 dark:text-white">Weekly Sessions</h3>
+            <h3 className="font-semibold font-display text-surface-900 dark:text-white">Weekly Sessions</h3>
             <p className="text-xs text-surface-500 mt-0.5">Sessions &amp; page views</p>
           </div>
           <ResponsiveContainer width="100%" height={200}>
             <BarChart data={weeklyActivity} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
               <CartesianGrid stroke={gridColor} strokeDasharray="3 3" vertical={false} />
               <XAxis dataKey="day" tick={{ fill: axisColor, fontSize: 11 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fill: axisColor, fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={v => `${(v/1000).toFixed(0)}k`} />
+              <YAxis tick={{ fill: axisColor, fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={v => `${(v / 1000).toFixed(0)}k`} />
               <Tooltip content={<CustomTooltip />} />
               <Bar dataKey="sessions"  name="Sessions"   fill="#8b5cf6" radius={[4, 4, 0, 0]} />
               <Bar dataKey="pageViews" name="Page Views" fill="#22c55e" radius={[4, 4, 0, 0]} opacity={0.7} />
